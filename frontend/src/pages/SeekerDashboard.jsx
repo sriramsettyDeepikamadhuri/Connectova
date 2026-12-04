@@ -1,51 +1,22 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { ArrowLeft, Search, CheckCircle2 } from "lucide-react";
+import { MapPin, Search } from "lucide-react";
+import PageTitle from "../components/PageTitle";
 
 export default function SeekerDashboard() {
   const [purpose, setPurpose] = useState("Academic");
-  const [data, setData] = useState("");
-  const [duration, setDuration] = useState("");
+  const [amount, setAmount] = useState("");
+  const [duration, setDuration] = useState("30 minutes");
   const [message, setMessage] = useState("");
-
-  function handleSubmit(event) {
-    event.preventDefault();
-    if (!data || Number(data) <= 0 || !duration.trim()) {
-      setMessage("Enter the required data amount and expected duration.");
-      return;
-    }
-    setMessage(`Demo request prepared: ${data} MB for ${purpose.toLowerCase()} use, for ${duration}. Nearby provider matching will be added later.`);
-  }
-
-  return (
-    <main className="page-shell narrow-shell">
-      <Link to="/dashboard" className="back-link"><ArrowLeft size={16} /> Back to role selection</Link>
-      <div className="page-intro left-intro">
-        <span className="eyebrow">SEEKER MODE</span>
-        <h1>Find temporary internet access</h1>
-        <p className="muted">Tell us what you need. Connectova will help you coordinate with a willing nearby provider in a future connected version.</p>
-      </div>
-      <form className="panel form-stack" onSubmit={handleSubmit}>
-        <label className="field">
-          <span>Reason for needing data</span>
-          <select value={purpose} onChange={e => setPurpose(e.target.value)}>
-            <option>Academic</option>
-            <option>Working</option>
-            <option>Urgent communication</option>
-          </select>
-        </label>
-        <label className="field">
-          <span>Required data (MB)</span>
-          <input type="number" min="1" placeholder="Example: 800" value={data} onChange={e => setData(e.target.value)} />
-        </label>
-        <label className="field">
-          <span>Expected duration</span>
-          <input type="text" placeholder="Example: 30 minutes" value={duration} onChange={e => setDuration(e.target.value)} />
-        </label>
-        <div className="info-box"><Search size={18} /><span>Planned discovery range: up to 500 metres. Exact location sharing and matching are not connected in this frontend demo.</span></div>
-        {message && <p className="form-message" role="status"><CheckCircle2 size={17} /> {message}</p>}
-        <button className="button button-primary full-width" type="submit">Prepare Data Request</button>
-      </form>
-    </main>
-  );
+  const submit = e => { e.preventDefault(); setMessage("Your request details are ready. Nearby provider matching will be connected in the backend phase."); };
+  return <div className="content-page narrow-page"><PageTitle eyebrow="SEEKER MODE" title="Find local access" description="Share only the information needed to help a provider understand your request." />
+    <form className="panel form" onSubmit={submit}>
+      <label>Why do you need internet?<select value={purpose} onChange={e => setPurpose(e.target.value)}><option>Academic</option><option>Working</option><option>Urgent communication</option><option>Other</option></select></label>
+      <label>Data required (MB)<input type="number" min="1" required value={amount} onChange={e => setAmount(e.target.value)} placeholder="e.g. 300" /></label>
+      <label>Expected duration<select value={duration} onChange={e => setDuration(e.target.value)}><option>15 minutes</option><option>30 minutes</option><option>1 hour</option><option>2 hours</option></select></label>
+      <div className="location-note"><MapPin size={19} /><span>Discovery radius planned: <strong>500 metres</strong>. Location matching will be implemented with the backend phase.</span></div>
+      <button className="button full-width"><Search size={18} /> Find nearby providers</button>
+      {message && <p className="form-message">{message}</p>}
+    </form>
+    <p className="small-note">Do not publish your exact home address or private contact details on a public profile.</p>
+  </div>;
 }

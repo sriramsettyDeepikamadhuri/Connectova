@@ -1,33 +1,32 @@
-# Connectova — Frontend (up to December 8)
+# Connectova — Frontend through Day 13
 
-This project contains the React frontend milestones planned through Dec 8:
-- Home page
-- Register and Login screens (UI demo only; no real authentication yet)
-- Role selection dashboard
-- Provider dashboard (availability + data amount + screenshot picker UI)
-- Seeker dashboard (purpose + required data + duration)
-- React Router navigation and responsive styling
+**Tagline:** Turn Unused Data Into Local Access.
 
-## Requirements
-- Node.js LTS and npm
-- VS Code (recommended)
+This ZIP contains the React + Vite frontend for Connectova through Day 13:
+- Days 1–8: homepage, registration/login UI, role dashboard, provider and seeker screens.
+- Days 9–10: profile and settings/notification preferences.
+- Day 11: React Router navigation.
+- Day 12: responsive dark navy, cyan and violet visual theme.
+- Day 13: frontend build/testing readiness.
+- Uploaded Connectova logo integrated into the welcome intro and homepage.
+- Animated welcome intro plays for about 3 seconds on the first visit in a browser tab/session, then reveals the homepage.
 
-## Run the project
-Open a terminal in this folder, then:
+## Run on Ubuntu
 
 ```bash
-cd frontend
+cd Connectova_Upto_Day13/frontend
 npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite (usually http://localhost:5173).
+Open the local URL Vite prints, normally http://localhost:5173.
 
-## Important
-This is the frontend milestone only. Form submissions are currently local UI demonstrations:
-- Registration/login are not connected to a backend.
-- Provider availability and seeker requests are not saved to a database.
-- Screenshot selection does not upload a file anywhere.
-- Nearby search, GPS, notifications, OCR, and real hotspot sharing are not implemented yet.
+## Build check
 
-Those features are planned for later milestones using Node.js + Express + PostgreSQL + Prisma.
+```bash
+npm run build
+```
+
+## Important scope notes
+
+This is a frontend prototype. Login, registration, profile persistence, real notifications, screenshot upload processing, provider discovery, location matching and request handling are not connected to a backend yet. The 500 m radius is displayed as the intended product requirement; live location matching is a later backend/integration task. Do not upload screenshots containing private account details.

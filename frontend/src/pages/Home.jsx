@@ -1,46 +1,47 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, MapPin, ShieldCheck, Users, Wifi } from "lucide-react";
+import { ArrowRight, MapPin, ShieldCheck, Users, Wifi, Zap } from "lucide-react";
+import logo from "../assets/connectova-logo.webp";
+
+const features = [
+  { icon: <MapPin />, title: "Discover nearby", text: "Find willing community providers within the platform's 500 m discovery range." },
+  { icon: <Users />, title: "Share by choice", text: "Providers review each request and decide whether they want to help." },
+  { icon: <ShieldCheck />, title: "Community trust", text: "Use request details, feedback and reporting to encourage responsible connections." }
+];
 
 export default function Home() {
-  return (
-    <main>
-      <section className="hero">
-        <div className="hero-copy">
-          <div className="eyebrow"><span className="live-dot" /> COMMUNITY-POWERED CONNECTIVITY</div>
-          <h1>Your Useless Is<br /><span>Someone Useful.</span></h1>
-          <p className="hero-text">
-            Have unused mobile data? Help someone nearby who temporarily needs
-            internet. Connectova brings people together to share connectivity
-            through voluntary hotspot sharing.
-          </p>
-          <div className="hero-actions">
-            <Link to="/register" className="button button-primary">Get Started <ArrowRight size={18} /></Link>
-            <Link to="/login" className="button button-light">I already have an account</Link>
-          </div>
-          <div className="hero-note"><ShieldCheck size={17} /> Free community platform · You stay in control</div>
+  return <div className="home-page">
+    <section className="hero">
+      <div className="hero-copy">
+        <span className="eyebrow"><span className="status-dot" /> COMMUNITY-POWERED CONNECTIVITY</span>
+        <h1>Turn unused data<br /><span className="gradient-text">into local access.</span></h1>
+        <p className="hero-description">Connectova helps people with unused mobile internet connect with nearby people who temporarily need access. Discover, request and coordinate a hotspot connection — together.</p>
+        <div className="hero-actions">
+          <Link to="/register" className="button">Join Connectova <ArrowRight size={18} /></Link>
+          <Link to="/dashboard" className="button button-ghost">Explore dashboard</Link>
         </div>
-        <div className="hero-visual">
-          <div className="orbit orbit-one" />
-          <div className="orbit orbit-two" />
-          <div className="connect-card card-top"><span className="avatar avatar-blue">P</span><div><b>Data Provider</b><small>Unused data available</small></div><span className="status-pill">Available</span></div>
-          <div className="signal-circle"><Wifi size={58} strokeWidth={1.5} /><span>CONNECT</span></div>
-          <div className="connect-card card-bottom"><span className="avatar avatar-orange">S</span><div><b>Data Seeker</b><small>Needs temporary access</small></div><MapPin size={19} className="pin-icon" /></div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="section-heading">
-          <span className="eyebrow">HOW CONNECTOVA WORKS</span>
-          <h2>One connection can make a difference.</h2>
-          <p>Connect with people nearby and coordinate a hotspot connection when both sides agree.</p>
-        </div>
-        <div className="feature-grid">
-          <article className="feature-card"><div className="feature-icon"><Users /></div><h3>Choose your role</h3><p>Act as a provider when you have unused data, or as a seeker when you need temporary internet access.</p></article>
-          <article className="feature-card"><div className="feature-icon"><MapPin /></div><h3>Find people nearby</h3><p>Discover potential connections within the planned 500-metre discovery range.</p></article>
-          <article className="feature-card"><div className="feature-icon"><Wifi /></div><h3>Connect by agreement</h3><p>Send or accept a request, then coordinate hotspot access directly and safely.</p></article>
-        </div>
-      </section>
-      <footer className="footer"><b>CONNECTOVA</b><span>Share Connectivity. Build Community. Make Every Data Useful.</span></footer>
-    </main>
-  );
+        <div className="hero-note"><Wifi size={17} /> A free platform that helps people connect through voluntary hotspot sharing.</div>
+      </div>
+      <div className="hero-visual">
+        <div className="visual-glow" />
+        <img src={logo} alt="Connectova — people sharing connectivity" />
+        <div className="floating-pill pill-top"><span className="pill-dot cyan" /> Nearby connection</div>
+        <div className="floating-pill pill-bottom"><span className="pill-dot purple" /> Share when you can</div>
+      </div>
+    </section>
+    <section className="features-section">
+      <div className="section-heading">
+        <span className="eyebrow">HOW CONNECTOVA HELPS</span>
+        <h2>Small data. <span className="gradient-text">Big difference.</span></h2>
+        <p>Make unused connectivity useful to someone close by.</p>
+      </div>
+      <div className="feature-grid">{features.map((f) => <article className="feature-card" key={f.title}>
+        <div className="feature-icon">{f.icon}</div><h3>{f.title}</h3><p>{f.text}</p>
+      </article>)}</div>
+    </section>
+    <section className="cta-panel">
+      <div><span className="eyebrow">BE PART OF THE NETWORK</span><h2>Connectivity works better <span className="gradient-text">when we share.</span></h2></div>
+      <Link to="/register" className="button">Get started <ArrowRight size={18} /></Link>
+    </section>
+    <footer className="footer"><div className="brand"><span className="brand-icon"><Zap size={18} /></span><span>Connect<span className="gradient-text">ova</span></span></div><p>Turn Unused Data Into Local Access.</p><small>© 2026 Connectova · A community connection platform</small></footer>
+  </div>;
 }

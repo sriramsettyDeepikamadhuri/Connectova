@@ -1,52 +1,23 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useState } from "react";
-import FormField from "../components/FormField";
+import PageTitle from "../components/PageTitle";
 
 export default function Register() {
-  const navigate = useNavigate();
-  const [form, setForm] = useState({ name: "", email: "", mobile: "", password: "", confirmPassword: "" });
+  const [form, setForm] = useState({ name: "", email: "", mobile: "", password: "", confirm: "" });
   const [message, setMessage] = useState("");
-
-  function update(event) {
-    setForm({ ...form, [event.target.name]: event.target.value });
-  }
-
-  function handleSubmit(event) {
-    event.preventDefault();
-    if (Object.values(form).some(value => !value.trim())) {
-      setMessage("Please complete all fields.");
-      return;
-    }
-    if (form.password.length < 8) {
-      setMessage("Use a password with at least 8 characters.");
-      return;
-    }
-    if (form.password !== form.confirmPassword) {
-      setMessage("Passwords do not match.");
-      return;
-    }
-    setMessage("Demo registration complete. Backend registration will be added later.");
-    window.setTimeout(() => navigate("/dashboard"), 1000);
-  }
-
-  return (
-    <main className="auth-page">
-      <section className="auth-card auth-card-wide">
-        <span className="eyebrow">JOIN THE COMMUNITY</span>
-        <h1>Create your account</h1>
-        <p className="muted">A small act of sharing can help someone stay connected.</p>
-        <form onSubmit={handleSubmit} className="form-stack">
-          <FormField label="Full name" name="name" placeholder="Your full name" value={form.name} onChange={update} />
-          <FormField label="Email address" name="email" type="email" placeholder="you@example.com" value={form.email} onChange={update} />
-          <FormField label="Mobile number" name="mobile" type="tel" placeholder="Enter mobile number" value={form.mobile} onChange={update} />
-          <FormField label="Password" name="password" type="password" placeholder="At least 8 characters" value={form.password} onChange={update} />
-          <FormField label="Confirm password" name="confirmPassword" type="password" placeholder="Re-enter password" value={form.confirmPassword} onChange={update} />
-          {message && <p className="form-message" role="status">{message}</p>}
-          <button className="button button-primary full-width" type="submit">Create Account</button>
-        </form>
-        <p className="auth-switch">Already registered? <Link to="/login">Login</Link></p>
-        <p className="demo-note">Demo screen only. Do not use a real password here; secure backend authentication is not implemented yet.</p>
-      </section>
-    </main>
-  );
+  const change = e => setForm({ ...form, [e.target.name]: e.target.value });
+  const submit = e => { e.preventDefault(); setMessage(form.password === form.confirm ? "Form looks good. Real account creation will be enabled when the backend is connected." : "Passwords do not match."); };
+  return <section className="auth-wrap"><div className="auth-card">
+    <PageTitle eyebrow="JOIN THE COMMUNITY" title="Create your account" description="One account. Two ways to connect." />
+    <form onSubmit={submit} className="form">
+      <label>Full name<input name="name" required value={form.name} onChange={change} placeholder="Your name" /></label>
+      <label>Email address<input type="email" name="email" required value={form.email} onChange={change} placeholder="you@example.com" /></label>
+      <label>Mobile number<input type="tel" name="mobile" required value={form.mobile} onChange={change} placeholder="Your mobile number" /></label>
+      <div className="form-two"><label>Password<input type="password" name="password" minLength="6" required value={form.password} onChange={change} placeholder="At least 6 characters" /></label>
+      <label>Confirm password<input type="password" name="confirm" required value={form.confirm} onChange={change} placeholder="Repeat password" /></label></div>
+      <button className="button full-width">Create account</button>
+      {message && <p className="form-message">{message}</p>}
+    </form>
+    <p className="auth-switch">Already registered? <Link to="/login">Log in</Link></p>
+  </div></section>;
 }

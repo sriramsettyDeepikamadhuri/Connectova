@@ -1,31 +1,13 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, HandHelping, Search } from "lucide-react";
+import { ArrowUpRight, HandHeart, Search, UserRound } from "lucide-react";
+import PageTitle from "../components/PageTitle";
 
 export default function Dashboard() {
-  return (
-    <main className="page-shell">
-      <div className="page-intro">
-        <span className="eyebrow">YOUR CONNECTOVA SPACE</span>
-        <h1>How would you like to connect today?</h1>
-        <p className="muted">You can switch roles whenever your needs change.</p>
-      </div>
-      <div className="role-grid">
-        <article className="role-card provider-role">
-          <div className="role-icon"><HandHelping size={30} /></div>
-          <span className="role-label">I HAVE UNUSED DATA</span>
-          <h2>Become a Provider</h2>
-          <p>Make your available mobile internet useful to someone nearby. You decide whether to accept a request.</p>
-          <Link to="/provider" className="button button-primary">Continue as Provider <ArrowRight size={17} /></Link>
-        </article>
-        <article className="role-card seeker-role">
-          <div className="role-icon"><Search size={30} /></div>
-          <span className="role-label">I NEED INTERNET</span>
-          <h2>Become a Seeker</h2>
-          <p>Tell the community how much data you need and why. Find a provider and request temporary access.</p>
-          <Link to="/seeker" className="button button-primary">Continue as Seeker <ArrowRight size={17} /></Link>
-        </article>
-      </div>
-      <p className="privacy-note">Your location and personal details should only be shared when needed and with your consent.</p>
-    </main>
-  );
+  return <div className="content-page"><PageTitle eyebrow="YOUR CONNECTOVA SPACE" title="Choose how you want to connect" description="You can be a provider or a seeker depending on what you need today." />
+    <div className="role-grid">
+      <article className="role-card provider-card"><div className="role-icon"><HandHeart /></div><span className="eyebrow">SHARE CONNECTIVITY</span><h2>Become a Provider</h2><p>Let nearby people know when you have unused data and are willing to share your hotspot.</p><Link to="/provider" className="button">Open provider space <ArrowUpRight size={18} /></Link></article>
+      <article className="role-card seeker-card"><div className="role-icon"><Search /></div><span className="eyebrow">FIND A CONNECTION</span><h2>Become a Seeker</h2><p>Tell the community how much data you need and what you need it for.</p><Link to="/seeker" className="button">Find local access <ArrowUpRight size={18} /></Link></article>
+    </div>
+    <div className="info-banner"><UserRound size={20} /><p><strong>Flexible roles:</strong> The same account can switch between provider and seeker whenever your needs change.</p></div>
+  </div>;
 }
